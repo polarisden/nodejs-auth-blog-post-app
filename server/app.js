@@ -5,6 +5,7 @@ import postRouter from "./apps/posts.js";
 import { client } from "./utils/db.js";
 import authRouter from "./apps/auth.js";
 import dotenv from "dotenv";
+import protect from "./middlewares/protect.js";
 dotenv.config();
 async function init() {
   const app = express();
@@ -16,7 +17,7 @@ async function init() {
   app.use(bodyParser.json());
   app.use("/posts", postRouter);
   app.use("/auth", authRouter);
-
+  app.use(protect);
   app.get("/", (req, res) => {
     res.send("Hello World!");
   });
