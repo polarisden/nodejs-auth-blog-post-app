@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useAuth } from "../contexts/authentication";
 
 function LoginPage() {
+  const { login } = useAuth()
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -8,6 +10,11 @@ function LoginPage() {
     event.preventDefault();
     // 🐨 Todo: Exercise #4
     //  นำ Function `login` ใน AuthContext มา Execute ใน Event Handler ตรงนี้
+    const data = {
+      username: username,
+      password: password,
+    }
+    login(data)
   };
 
   return (
